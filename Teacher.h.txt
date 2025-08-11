@@ -1,0 +1,25 @@
+#ifndef TEACHER_H
+#define TEACHER_H
+
+#include "Person.h"
+
+class Teacher : public Person {
+private:
+    string employeeId;
+    string department;
+    double salary;
+
+public:
+    // Constructor
+    Teacher(string n, int a, string e, string empId, string dept, double sal);
+
+    // Getter methods
+    string getEmployeeId();
+    string getDepartment();
+    double getSalary();
+
+    // Override base class method
+    void displayInfo() override;
+};
+
+#endif

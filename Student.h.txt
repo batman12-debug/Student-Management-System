@@ -1,0 +1,42 @@
+#ifndef STUDENT_H
+#define STUDENT_H
+
+#include "Person.h"
+
+class Student : public Person {
+private:
+    string studentId;
+    string course;
+    double gpa;
+    string subjects[5];
+    int subjectCount;
+
+public:
+    // Constructors
+    Student(string n, int a, string e, string id, string c, double g);
+    Student();
+
+    // Getter methods
+    string getStudentId();
+    string getCourse();
+    double getGpa();
+    int getSubjectCount();
+    string getSubject(int index);
+
+    // Setter methods
+    void setStudentId(string id);
+    void setCourse(string c);
+    void setGpa(double g);
+
+    // Subject management
+    void addSubject(string subject);
+    void displaySubjects();
+
+    // Override base class method
+    void displayInfo() override;
+
+    // Utility methods
+    void updateGpa(double newGpa);
+};
+
+#endif

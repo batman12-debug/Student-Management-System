@@ -1,0 +1,26 @@
+#ifndef STUDENTMANAGEMENTSYSTEM_H
+#define STUDENTMANAGEMENTSYSTEM_H
+
+#include "Student.h"
+
+class StudentManagementSystem {
+private:
+    Student students[10];
+    int studentCount;
+
+public:
+    // Constructor
+    StudentManagementSystem();
+
+    // Core functionality
+    void addStudent();
+    void displayAllStudents();
+    void searchStudent();
+    void updateStudentGpa();
+
+    // Utility methods
+    void displayMenu();
+    void run();
+};
+
+#endif

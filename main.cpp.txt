@@ -1,0 +1,35 @@
+#include "StudentManagementSystem.h"
+#include "Teacher.h"
+
+int main() {
+    cout << "Creating sample students..." << endl;
+    
+    // Create sample students
+    Student student1("John Doe", 20, "john@email.com", "S001", "Computer Science", 3.5);
+    Student student2("Jane Smith", 19, "jane@email.com", "S002", "Mathematics", 3.8);
+
+    // Add subjects to students
+    student1.addSubject("Programming");
+    student1.addSubject("Data Structures");
+    student2.addSubject("Calculus");
+    student2.addSubject("Statistics");
+
+    // Display student information
+    student1.displayInfo();
+    student2.displayInfo();
+
+    // Demonstrate polymorphism
+    Person* person1 = &student1;  // Base class pointer to derived object
+    person1->displayInfo();       // Calls Student's displayInfo()
+
+    // Create and display teacher
+    Teacher teacher1("Dr. Wilson", 45, "wilson@uni.com", "T001", "CS Department", 50000);
+    Person* person2 = &teacher1;  // Base class pointer to Teacher object
+    person2->displayInfo();       // Calls Teacher's displayInfo()
+
+    // Start the management system
+    StudentManagementSystem sms;
+    sms.run();
+
+    return 0;
+}

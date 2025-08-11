@@ -1,0 +1,56 @@
+#include "Person.h"
+
+// Constructor with parameters
+Person::Person(string n, int a, string e) {
+    name = n;
+    age = a;
+    email = e;
+}
+
+// Default constructor
+Person::Person() {
+    name = "";
+    age = 0;
+    email = "";
+}
+
+// Getter methods
+string Person::getName() {
+    return name;
+}
+
+int Person::getAge() {
+    return age;
+}
+
+string Person::getEmail() {
+    return email;
+}
+
+// Setter methods
+void Person::setName(string n) {
+    if (!n.empty()) {
+        name = n;
+    } else {
+        cout << "Invalid name!" << endl;
+    }
+}
+
+void Person::setAge(int a) {
+    if (a > 0) {
+        age = a;
+    } else {
+        cout << "Age must be positive!" << endl;
+    }
+}
+
+void Person::setEmail(string e) {
+    email = e;
+}
+
+// Display information
+void Person::displayInfo() {
+    cout << "Name: " << name << endl;
+    cout << "Age: " << age << endl;
+    cout << "Email: " << email << endl;
+}

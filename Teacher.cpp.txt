@@ -1,0 +1,32 @@
+#include "Teacher.h"
+
+// Constructor
+Teacher::Teacher(string n, int a, string e, string empId, string dept, double sal)
+    : Person(n, a, e) {
+    employeeId = empId;
+    department = dept;
+    salary = sal;
+}
+
+// Getter methods
+string Teacher::getEmployeeId() {
+    return employeeId;
+}
+
+string Teacher::getDepartment() {
+    return department;
+}
+
+double Teacher::getSalary() {
+    return salary;
+}
+
+// Override display method
+void Teacher::displayInfo() {
+    cout << "\n=== TEACHER INFORMATION ===" << endl;
+    Person::displayInfo();
+    cout << "Employee ID: " << employeeId << endl;
+    cout << "Department: " << department << endl;
+    cout << "Salary: $" << salary << endl;
+    cout << "=========================" << endl;
+}

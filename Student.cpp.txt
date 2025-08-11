@@ -1,0 +1,103 @@
+#include "Student.h"
+
+// Constructor with parameters
+Student::Student(string n, int a, string e, string id, string c, double g)
+    : Person(n, a, e) {
+    studentId = id;
+    course = c;
+    gpa = g;
+    subjectCount = 0;
+}
+
+// Default constructor
+Student::Student() : Person() {
+    studentId = "";
+    course = "";
+    gpa = 0.0;
+    subjectCount = 0;
+}
+
+// Getter methods
+string Student::getStudentId() {
+    return studentId;
+}
+
+string Student::getCourse() {
+    return course;
+}
+
+double Student::getGpa() {
+    return gpa;
+}
+
+int Student::getSubjectCount() {
+    return subjectCount;
+}
+
+string Student::getSubject(int index) {
+    if (index >= 0 && index < subjectCount) {
+        return subjects[index];
+    }
+    return "";
+}
+
+// Setter methods
+void Student::setStudentId(string id) {
+    studentId = id;
+}
+
+void Student::setCourse(string c) {
+    course = c;
+}
+
+void Student::setGpa(double g) {
+    if (g >= 0.0 && g <= 4.0) {
+        gpa = g;
+    } else {
+        cout << "GPA must be between 0.0 and 4.0!" << endl;
+    }
+}
+
+// Subject management
+void Student::addSubject(string subject) {
+    if (subjectCount < 5) {
+        subjects[subjectCount] = subject;
+        subjectCount++;
+        cout << "Subject added successfully!" << endl;
+    } else {
+        cout << "Cannot add more subjects. Maximum 5 subjects allowed." << endl;
+    }
+}
+
+void Student::displaySubjects() {
+    if (subjectCount == 0) {
+        cout << "No subjects enrolled." << endl;
+        return;
+    }
+
+    cout << "Enrolled Subjects:" << endl;
+    for (int i = 0; i < subjectCount; i++) {
+        cout << "  " << (i + 1) << ". " << subjects[i] << endl;
+    }
+}
+
+// Override display method
+void Student::displayInfo() {
+    cout << "\n=== STUDENT INFORMATION ===" << endl;
+    Person::displayInfo();
+    cout << "Student ID: " << studentId << endl;
+    cout << "Course: " << course << endl;
+    cout << "GPA: " << gpa << endl;
+    displaySubjects();
+    cout << "=========================" << endl;
+}
+
+// Update GPA with validation
+void Student::updateGpa(double newGpa) {
+    if (newGpa >= 0.0 && newGpa <= 4.0) {
+        gpa = newGpa;
+        cout << "GPA updated successfully!" << endl;
+    } else {
+        cout << "Invalid GPA! Must be between 0.0 and 4.0" << endl;
+    }
+}
